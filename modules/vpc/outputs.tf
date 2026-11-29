@@ -25,8 +25,8 @@ output "internet_gateway_id" {
 }
 
 output "nat_gateway_id" {
-  description = "ID of the NAT Gateway"
-  value       = aws_nat_gateway.this.id
+  description = "ID of the NAT Gateway, if enabled"
+  value       = try(aws_nat_gateway.this[0].id, null)
 }
 
 output "public_route_table_id" {
